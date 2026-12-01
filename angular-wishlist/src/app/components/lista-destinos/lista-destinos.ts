@@ -8,9 +8,10 @@ import { FormDestinoViaje } from '../form-destino-viaje/form-destino-viaje';
 import { DestinoViajeModel } from '../../models/destino-viaje.model';
 import { DestinosApiClient } from '../../models/destinos-api-client.model';
 import type { AppState } from '../../app.config';
+import { Espiame } from '../../espiame';
 
 @Component({
-  imports: [NgFor, DestinoViaje, FormDestinoViaje],
+  imports: [NgFor, DestinoViaje, FormDestinoViaje, Espiame],
   providers: [DestinosApiClient],
   selector: 'app-lista-destinos',
   styleUrl: './lista-destinos.css',

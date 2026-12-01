@@ -15,8 +15,8 @@
     <hr class="mb-5">
 
     <div class="row">
-        <app-destino-viaje *ngFor="let d of all(); let i = index" [destino]="d" [idx]="i"
-            (clicked)="elegido($event)"></app-destino-viaje>
+        <app-destino-viaje appEspiame *ngFor="let d of all(); let i = index" [destino]="d" [idx]="i"
+    (clicked)="elegido($event)"></app-destino-viaje>
     </div>
 
     <div>

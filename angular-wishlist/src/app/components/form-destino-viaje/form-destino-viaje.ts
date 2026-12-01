@@ -1,4 +1,4 @@
-import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, OnInit, Output, signal } from '@angular/core';
 import { NgFor, NgIf } from '@angular/common';
 import { AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators} from '@angular/forms';
 import { fromEvent } from 'rxjs';
@@ -18,7 +18,7 @@ export class FormDestinoViaje implements OnInit {
   @Output() onItemAdded = new EventEmitter<DestinoViajeModel>();
   fg: FormGroup;
   minLongitud = 3;
-  searchResults: string[] = [];
+  searchResults = signal<string[]>([]);
   private config = inject(APP_CONFIG);
 
   constructor(fb: FormBuilder) {
@@ -47,7 +47,7 @@ export class FormDestinoViaje implements OnInit {
         )
       )
       .subscribe((ajaxResponse) => {
-        this.searchResults = ajaxResponse.response;
+        this.searchResults.set(ajaxResponse.response);
       });
   }
 

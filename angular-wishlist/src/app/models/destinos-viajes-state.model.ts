@@ -10,12 +10,14 @@ export interface DestinosViajesState {
     items: DestinoViajeModel[];
     loading: boolean;
     favorito: DestinoViajeModel | null;
+    trackingTags: number;
 }
 
 export const initializeDestinosViajesState = (): DestinosViajesState => ({
     items: [],
     loading: false,
     favorito: null,
+    trackingTags: 0,
 });
 
 
@@ -26,6 +28,7 @@ export enum DestinosViajesActionTypes {
     VOTE_UP = '[Destinos Viajes] Vote Up',
     VOTE_DOWN = '[Destinos Viajes] Vote Down',
     INIT_MY_DATA = '[Destinos Viajes] Init My Data',
+    TRACKING_TAGS = '[Destinos Viajes] Tracking Tags',
 }
 
 export class NuevoDestinoAction implements Action {
@@ -53,8 +56,13 @@ export class InitMyDataAction implements Action {
     constructor(public destinos: string[]) { }
 }
 
+export class TrackingTagsAction implements Action {
+    readonly type = DestinosViajesActionTypes.TRACKING_TAGS;
+    constructor(public tags: string[]) { }
+}
+
 export type DestinosViajesActions = NuevoDestinoAction | ElegidoFavoritoAction | VoteUpAction
-    | VoteDownAction | InitMyDataAction;
+    | VoteDownAction | InitMyDataAction | TrackingTagsAction;
 
 // REDUCERS
 export function reducerDestinosViajes(
@@ -89,6 +97,11 @@ export function reducerDestinosViajes(
             action.destino.voteDown();
             return { ...state };
         }
+        case DestinosViajesActionTypes.TRACKING_TAGS:
+            return {
+                ...state,
+                trackingTags: state.trackingTags + action.tags.length,
+            };
     }
     return state;
 }

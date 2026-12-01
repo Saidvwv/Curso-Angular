@@ -18,13 +18,13 @@
         </ul>
 
         <div class="votos">
-            <a href="#" (click)="voteUp()"><span class="material-icons">thumb_up</span></a>
-            <a href="#" (click)="voteDown()"><span class="material-icons">thumb_down</span></a>
+            <a href="#" (click)="voteUp()" appTrackearClick data-trackear-tags="destino_vote_up lista_destinos_item"><span class="material-icons">thumb_up</span></a>
+<a href="#" (click)="voteDown()" appTrackearClick data-trackear-tags="destino_vote_down lista_destinos_item"><span class="material-icons">thumb_down</span></a>
             <span>Votos: {{ destino.votes() }}</span>
         </div>
 
         <div class="acciones">
-            <a href="#" class="btn-card" (click)="ir()">Ir</a>
+            <a href="#" class="btn-card" (click)="ir()" appTrackearClick data-trackear-tags="destino_ir lista_destinos_item">Ir</a>
             <span *ngIf="destino.isSelected()">- PREFERIDO -</span>
             <a [routerLink]="['/destino', destino.id]">Ver detalle</a>
         </div>

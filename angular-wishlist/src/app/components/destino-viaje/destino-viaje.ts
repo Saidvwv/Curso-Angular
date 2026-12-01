@@ -6,9 +6,10 @@ import { Store } from '@ngrx/store';
 import { DestinoViajeModel } from '../../models/destino-viaje.model';
 import { VoteDownAction, VoteUpAction } from '../../models/destinos-viajes-state.model';
 import type { AppState } from '../../app.config';
+import { TrackearClick } from '../../trackear-click';
 
 @Component({
-  imports: [NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, RouterOutlet, RouterLink],
+  imports: [NgFor, NgIf, NgSwitch, NgSwitchCase, NgSwitchDefault, RouterOutlet, RouterLink, TrackearClick],
   selector: 'app-destino-viaje',
   styleUrl: './destino-viaje.css',
   templateUrl: './destino-viaje.html',
