@@ -1,0 +1,29 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/node:24.15
+    steps:
+      - checkout
+      - restore_cache:
+          keys:
+            - angular-wishlist-{{ .Branch }}-{{ checksum "angular-wishlist/package-lock.json" }}
+            - angular-wishlist-{{ .Branch }}-
+      - run:
+          name: Instalar dependencias
+          working_directory: angular-wishlist
+          command: npm ci
+      - save_cache:
+          key: angular-wishlist-{{ .Branch }}-{{ checksum "angular-wishlist/package-lock.json" }}
+          paths:
+            - angular-wishlist/node_modules
+      - run:
+          name: Ejecutar tests unitarios
+          working_directory: angular-wishlist
+          command: npm test -- --watch=false
+
+workflows:
+  build_and_test:
+    jobs:
+      - build
